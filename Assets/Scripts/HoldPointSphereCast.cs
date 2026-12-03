@@ -21,6 +21,8 @@ public class HoldPointSphereCast : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (player == null) return;
+
         Vector3 origin = player.position + originHeight * Vector3.up;
         Vector3 target = player.TransformPoint(localOffset);
         Vector3 dir = target - origin;

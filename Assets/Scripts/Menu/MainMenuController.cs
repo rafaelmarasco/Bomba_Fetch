@@ -15,8 +15,6 @@ public class MainMenuController : MonoBehaviour
     [Tooltip("Tudo que so aparece na selecao: titulo, dica e slots.")]
     [SerializeField] private GameObject[] selectionObjects;
 
-    [SerializeField] private string sceneToLoad;
-
     private void Start()
     {
         ShowMenu();

@@ -21,6 +21,8 @@ public class CharacterSelectManager : MonoBehaviour
     [Tooltip("Minimo de jogadores para liberar o inicio.")]
     [SerializeField] private int minPlayersToStart = 1;
 
+    [SerializeField] private MainMenuController menuController;
+
     private PlayerSelectionData selectionData;
 
     private readonly Dictionary<int, int> slotToDeviceId = new();
@@ -82,15 +84,22 @@ public class CharacterSelectManager : MonoBehaviour
 
     private void TryLeave(int deviceId)
     {
+        bool canGoBack = true;
+
         for (int i = 0; i < slots.Count; i++)
         {
+            canGoBack = true;
             if (!slotToDeviceId.TryGetValue(i, out int id) || id != deviceId) continue;
 
+            canGoBack = false;
             slots[i].SetEmpty();
             selectionData?.RemovePlayerBySlot(slots[i].SlotIndex);
             slotToDeviceId.Remove(i);
             return;
         }
+
+        if (canGoBack)
+            menuController.ShowMenu();
     }
 
     private void TryStartGame()
