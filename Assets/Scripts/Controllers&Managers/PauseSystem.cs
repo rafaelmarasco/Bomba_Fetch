@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,28 +15,31 @@ public class PauseSystem : MonoBehaviour
         isGameFrozzen = !isGameFrozzen;
 
         if (pauseScreen == null)
-        {
             pauseScreen = Instantiate(prefabPauseScreen, transform.position, Quaternion.identity);
-        }
+
 
         if (isGameFrozzen)
-        {
-            Time.timeScale = 0f;
-            
-            if (pauseScreen.activeInHierarchy == false)
-            {
-               pauseScreen.SetActive(true);
-            }
-        }
+            Pause();
         else if (!isGameFrozzen)
-        {
-            Time.timeScale = 1f;
-            if(pauseScreen.activeInHierarchy == true)
-            {
-                pauseScreen.SetActive(false);
-            }
-        }
-        
+            Resume();
+    }
 
+    private void Pause()
+    {
+        Time.timeScale = 0f;
+
+        if (pauseScreen.activeInHierarchy == false)
+            pauseScreen.SetActive(true);
+
+        UINavigationController.Instance.SetNavigation(true);
+    }
+
+    private void Resume()
+    {
+        Time.timeScale = 1f;
+        if (pauseScreen.activeInHierarchy == true)
+            pauseScreen.SetActive(false);
+
+        UINavigationController.Instance.SetNavigation(false);
     }
 }

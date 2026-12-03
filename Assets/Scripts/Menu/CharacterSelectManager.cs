@@ -118,6 +118,7 @@ public class CharacterSelectManager : MonoBehaviour
 
         if (startPressed)
             SceneManager.LoadScene(gameSceneName);
+
     }
 
     private bool IsDeviceJoined(int deviceId)

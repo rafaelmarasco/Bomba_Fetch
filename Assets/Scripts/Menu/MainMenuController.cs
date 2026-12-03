@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -63,5 +64,10 @@ public class MainMenuController : MonoBehaviour
                 if (go != null) go.SetActive(visible);
 
         if (selectionManager != null) selectionManager.enabled = visible;
+
+        UINavigationController.Instance?.SetNavigation(!visible);
+
+        if (visible && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
     }
 }

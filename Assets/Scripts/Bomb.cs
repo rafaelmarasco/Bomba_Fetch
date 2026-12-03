@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem.UI;
+
 
 public class Bomb : MonoBehaviour, ICanvasTool, IHideable
 {
@@ -14,6 +16,8 @@ public class Bomb : MonoBehaviour, ICanvasTool, IHideable
     private GameObject hidingPlace;
 
     [SerializeField] private Canvas bombCanvas;
+
+    [SerializeField] private InputSystemUIInputModule uiModule;
     public bool IsBeingHeld { get; private set; }
 
     public bool IsHidden => hidingPlace != null;
@@ -52,16 +56,24 @@ public class Bomb : MonoBehaviour, ICanvasTool, IHideable
     public void Use()
     {
         if (bombCanvas.gameObject.activeInHierarchy)
-        {
-            bombCanvas.gameObject.SetActive(false);
-            prop.EnableReposition(this.prop.PlayerInteracting);
-            playerAnimator.BringToolDown(this.gameObject);
-        }
+            CloseMiniGame();
         else
-        {
-            bombCanvas.gameObject.SetActive(true);
-            playerEventManager.ToolInteracted(this.gameObject);
-        }
+            OpenMiniGame();
+    }
+
+    private void OpenMiniGame()
+    {
+        bombCanvas.gameObject.SetActive(true);
+        playerEventManager.ToolInteracted(this.gameObject);
+
+
+    }
+    private void CloseMiniGame()
+    {
+        bombCanvas.gameObject.SetActive(false);
+        prop.EnableReposition(this.prop.PlayerInteracting);
+        playerAnimator.BringToolDown(this.gameObject);
+
     }
 
     public void DisableCanvas() => bombCanvas.gameObject.SetActive(false);
