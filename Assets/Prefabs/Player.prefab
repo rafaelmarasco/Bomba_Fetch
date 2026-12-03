@@ -1287,6 +1287,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHendler
   checkPos: {fileID: 6898398441086987612}
   headPos: {fileID: 6690569601993461167}
+  IsUsingTool: 0
   holdPointSmall: {fileID: 976878721399896485}
   holdPointMedium: {fileID: 1446536034587759466}
   holdPointInteract: {fileID: 3738903463864646001}

@@ -572,6 +572,14 @@ PrefabInstance:
       value: Camera Manager
       objectReference: {fileID: 0}
     - target: {fileID: 9167809991006219780, guid: cf7f4b029667da54fa189238ac47e8d8, type: 3}
+      propertyPath: maxZoom
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9167809991006219780, guid: cf7f4b029667da54fa189238ac47e8d8, type: 3}
+      propertyPath: minZoom
+      value: 9.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9167809991006219780, guid: cf7f4b029667da54fa189238ac47e8d8, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1120325542}
@@ -1315,7 +1323,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 55
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1341,8 +1349,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 951038690}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: 0.014968112, y: 4.9841814, z: -4.9150715}
+  m_LocalRotation: {x: 0.51899165, y: 0.21828577, z: -0.13906339, w: 0.8146536}
+  m_LocalPosition: {x: 0.014968112, y: 8, z: -4.9150715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1718,7 +1726,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.9841814
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1726,19 +1734,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9396927
+      value: 0.8146535
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.3420201
+      value: 0.5189916
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.21828575
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.13906337
       objectReference: {fileID: 0}
     - target: {fileID: 4936866230798605346, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1755,6 +1763,10 @@ PrefabInstance:
     - target: {fileID: 5887840965628467100, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
       propertyPath: m_Name
       value: Main Camera C
+      objectReference: {fileID: 0}
+    - target: {fileID: 6419024030440223505, guid: f810943df83349d4eb55b3df1efd910c, type: 3}
+      propertyPath: Lens.FieldOfView
+      value: 70
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2119,6 +2131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 942440075308572151, guid: f448b5a574b0c4b40b949a3f8f009ffd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 1016268789375806324, guid: f448b5a574b0c4b40b949a3f8f009ffd, type: 3}
       propertyPath: m_Name
       value: PortaDobradeca (1)
@@ -3085,6 +3101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LivingRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 325730920530608951, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 665206068539399289, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3109,6 +3129,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 42e065146af7be04d83ebd67095f0064, type: 2}
+    - target: {fileID: 1773608212948747235, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1923363285936777387, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 1972726819258420839, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5754593
@@ -3154,12 +3182,24 @@ PrefabInstance:
       value: -2.78
       objectReference: {fileID: 0}
     - target: {fileID: 4383633606362075696, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.42576247
+      objectReference: {fileID: 0}
+    - target: {fileID: 4383633606362075696, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.19234549
+      objectReference: {fileID: 0}
+    - target: {fileID: 4383633606362075696, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.83838844
       objectReference: {fileID: 0}
     - target: {fileID: 4383633606362075696, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4383633606362075696, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.6704
       objectReference: {fileID: 0}
     - target: {fileID: 5967018834797157324, guid: 0a49312922dd4e24ba986978376b78ca, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

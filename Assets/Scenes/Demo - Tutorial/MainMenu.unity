@@ -2080,6 +2080,7 @@ MonoBehaviour:
   - {fileID: 2004000002}
   selectionDataPrefab: {fileID: 2000001002}
   minPlayersToStart: 1
+  menuController: {fileID: 2000005002}
 --- !u!1 &2000003000
 GameObject:
   m_ObjectHideFlags: 0
@@ -2342,7 +2343,6 @@ MonoBehaviour:
   - {fileID: 2002000000}
   - {fileID: 2003000000}
   - {fileID: 2004000000}
-  sceneToLoad: 
 --- !u!1 &2001000000
 GameObject:
   m_ObjectHideFlags: 0
