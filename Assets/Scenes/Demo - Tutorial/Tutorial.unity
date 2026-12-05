@@ -271,15 +271,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Enquanto estiver carregando uma ferramenta, use F / X / A para us\xE1-la."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 36d8dc19192e46e47aa63d9d7df27ab1, type: 2}
+  m_sharedMaterial: {fileID: -8714316052040511565, guid: 36d8dc19192e46e47aa63d9d7df27ab1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278255590
+  m_fontColor: {r: 0.90170395, g: 1, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -369,7 +369,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -8714316052040511565, guid: 36d8dc19192e46e47aa63d9d7df27ab1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -401,7 +401,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 21233259}
   m_LocalRotation: {x: 0.0000014603131, y: 0.0009901822, z: -0.000000001445926, w: 0.9999996}
-  m_LocalPosition: {x: 0, y: 0, z: 4.441361}
+  m_LocalPosition: {x: 0, y: 0, z: 4.441}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -409,8 +409,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.6811981, y: 0.912}
-  m_SizeDelta: {x: 6.1422, y: 1.9454}
+  m_AnchoredPosition: {x: -0.522, y: 0.9666}
+  m_SizeDelta: {x: 6.6129, y: 1.5803}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &72809261 stripped
 Transform:
@@ -3542,15 +3542,15 @@ MonoBehaviour:
   m_text: "Use W, A, S, D ou o anal\xF3gico esquerdo para se movimentar e siga para
     a pr\xF3xima sala."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7d9218e88ddc75444a7a47f9ea4403d6, type: 2}
+  m_sharedMaterial: {fileID: 5273337008230863487, guid: 7d9218e88ddc75444a7a47f9ea4403d6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278255615
+  m_fontColor: {r: 1, g: 1, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3640,7 +3640,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 5273337008230863487, guid: 7d9218e88ddc75444a7a47f9ea4403d6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
