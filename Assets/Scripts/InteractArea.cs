@@ -5,8 +5,6 @@ using UnityEngine.InputSystem;
 
 public class InteractArea : MonoBehaviour
 {
-    [SerializeField] private GameObject target;
-
     [SerializeField] private List<PlayerInput> playersInside = new();
 
     public event Action<PlayerInput> OnReadyToInteract;
