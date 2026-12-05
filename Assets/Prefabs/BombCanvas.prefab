@@ -4627,7 +4627,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &9071616313142306504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4672,7 +4672,6 @@ MonoBehaviour:
   - {fileID: 6052095737162777945}
   - {fileID: 595676030058681871}
   column: 3
-  validatePassword: {fileID: 0}
   displayTexts:
   - {fileID: 987214547065659402}
   - {fileID: 6006091276894460092}
