@@ -31,7 +31,7 @@ public abstract class Interactable : MonoBehaviour
 {
     private InteractArea interactArea;
 
-    private void Awake() => interactArea = GetComponentInChildren<InteractArea>();
+    protected virtual void Awake() => interactArea = GetComponentInChildren<InteractArea>();
 
     private void OnEnable()
     {
@@ -50,4 +50,9 @@ public abstract class Interactable : MonoBehaviour
         interactArea.OnReadyToInteract -= ReadyToInteract;
         interactArea.OnNotInRangeToInteract -= NotInRangeToInteract;
     }
+}
+
+public interface IToggleable
+{
+    public bool Toggle();
 }

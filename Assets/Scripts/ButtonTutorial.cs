@@ -11,7 +11,7 @@ public class ButtonTutorial : MonoBehaviour
 
     private Animator animator;
 
-    private bool isPressed = false;
+    public bool IsPressed { get; private set; } = false;
 
     private const string IS_ON = "isOn";
 
@@ -23,27 +23,27 @@ public class ButtonTutorial : MonoBehaviour
 
     private void Update()
     {
-        if (isPressed)
+        if (IsPressed)
             doorToOpen.Aberta = true;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject == keyProp.gameObject)
+        if (other.gameObject.TryGetComponent<Prop>(out _))
         {
-            isPressed = true;
+            IsPressed = true;
             doorToOpen.Aberta = true;
-            animator.SetBool(IS_ON, isPressed);
+            animator.SetBool(IS_ON, IsPressed);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject == keyProp.gameObject)
+        if (other.gameObject.TryGetComponent<Prop>(out _))
         {
-            isPressed = false;
+            IsPressed = false;
             doorToOpen.Aberta = false;
-            animator.SetBool(IS_ON, isPressed);
+            animator.SetBool(IS_ON, IsPressed);
         }
     }
 }
