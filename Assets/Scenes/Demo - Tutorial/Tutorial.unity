@@ -1682,7 +1682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: -0.2, y: 0, z: -0.7}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &214979798
 BoxCollider:
@@ -2317,7 +2317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: -0.25, y: 0, z: -0.7}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &348680950
 BoxCollider:
@@ -2968,7 +2968,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: 0.1, y: 0, z: -0.25}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &461797251
 BoxCollider:
@@ -4227,7 +4227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: -0.2, y: 0, z: -0.7}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &673832255
 BoxCollider:
@@ -5008,7 +5008,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: -0.2, y: 0, z: -0.7}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &787502644
 BoxCollider:
@@ -5293,7 +5293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d36baa9e7feb8d443b3f6aee783d36bd, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7744,15 +7744,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 6f597da6db49b8741b78fca6d1731322, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6f597da6db49b8741b78fca6d1731322, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6f597da6db49b8741b78fca6d1731322, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6f597da6db49b8741b78fca6d1731322, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9085,7 +9085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propSize: 1
-  repositionOffset: {x: 0, y: 0, z: 0}
+  repositionOffset: {x: -0.2, y: 0, z: -0.7}
   rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!65 &1409079290
 BoxCollider:
@@ -12426,15 +12426,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7113534297033a44fa6fbd0c9ad089d4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.2
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7113534297033a44fa6fbd0c9ad089d4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.2
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7113534297033a44fa6fbd0c9ad089d4, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.2
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7113534297033a44fa6fbd0c9ad089d4, type: 3}
       propertyPath: m_LocalPosition.x
