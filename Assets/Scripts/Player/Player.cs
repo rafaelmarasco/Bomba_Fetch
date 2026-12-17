@@ -1,7 +1,7 @@
 using UnityEngine;
 public class Player : MonoBehaviour
 {
-    [SerializeField] private ScriptableObject playerClass;
+    [SerializeField] private PlayerClass playerClass;
 
     private PlayerMovement playerMovement;
 
@@ -14,25 +14,20 @@ public class Player : MonoBehaviour
     [SerializeField] private Rigidbody hipsRb;
     public Rigidbody HipsRb => hipsRb;
 
-
     private Vector3 rawInput;
     public Vector3 MoveDir { get; private set; }
     public Vector3 LastMoveDir { get; private set; } = Vector3.forward;
 
     public bool IsMoving => MoveDir != Vector3.zero;
-    private bool stopMoving;
 
-    private Vector3 blockNormal;
-    private float blockUntil;
+    private bool stopMoving;
 
     [SerializeField] private float rotationSpeed;
 
-    [Header("Movement Variables")]
-    [SerializeField] private float moveSpeed = 7f;
-    [SerializeField] private float acceleration = 12f;
-    [SerializeField] private float maxForce = 1000f;
-    [SerializeField] private float brakeMaxForce = 2500f;
+    private float MoveSpeed => playerClass.moveSpeed;
+
     private void OnEnable() => playerEventManager.OnStopedMoving += StopMoving;
+    private void OnDisable() => playerEventManager.OnStopedMoving -= StopMoving;
 
     private void Awake()
     {
@@ -58,26 +53,9 @@ public class Player : MonoBehaviour
     private void BasicMove()
     {
         MoveDir = rawInput;
-        Vector3 nextVelocity = moveSpeed * MoveDir;
-
-        if (Time.time < blockUntil)
-        {
-            float into = Vector3.Dot(nextVelocity, blockNormal);
-            if (into < 0f)
-                nextVelocity -= blockNormal * into;   // continua deslizando pela parede
-        }
-
-        Vector3 currentVelocity = playerRb.linearVelocity;
-
-        Vector3 velocityDiff = nextVelocity - new Vector3(currentVelocity.x, 0f, currentVelocity.z);
-
-        bool isBraking = MoveDir == Vector3.zero || Vector3.Dot(currentVelocity, nextVelocity) < .3f;
-        float limit = isBraking ? brakeMaxForce : maxForce;
-
-        Vector3 walkingForce = Vector3.ClampMagnitude(velocityDiff * acceleration * playerRb.mass, limit);
+        Vector3 walkingForce = MoveDir * MoveSpeed;
 
         playerRb.AddForce(walkingForce, ForceMode.Force);
-
     }
     public void RotateOnMove(Vector3 input)
     {
@@ -88,13 +66,4 @@ public class Player : MonoBehaviour
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
     }
     private void StopMoving(bool stopMoving) => this.stopMoving = stopMoving;
-
-    public void BlockAgainst(Vector3 normal)
-    {
-        normal.y = 0f;
-        if (normal == Vector3.zero) return;
-
-        blockNormal = normal.normalized;
-        blockUntil = Time.time + 0.1f;
-    }
 }

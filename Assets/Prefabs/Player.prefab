@@ -1212,8 +1212,8 @@ Rigidbody:
   m_GameObject: {fileID: 8453428288632691985}
   serializedVersion: 5
   m_Mass: 70
-  m_LinearDamping: 1
-  m_AngularDamping: 9999
+  m_LinearDamping: 3
+  m_AngularDamping: 5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -1266,13 +1266,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5d0c591d2fd874d8604b2a5b52e97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  playerClass: {fileID: 0}
   animator: {fileID: 2258011675586492718}
   hipsRb: {fileID: 7304537807111367421}
   rotationSpeed: 800
-  moveSpeed: 7
-  acceleration: 25
-  maxForce: 1000
-  brakeMaxForce: 2500
 --- !u!114 &7255414631256699065
 MonoBehaviour:
   m_ObjectHideFlags: 0

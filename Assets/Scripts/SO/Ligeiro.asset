@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Ligeiro
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
   health: 0
-  moveSpeed: 0
+  moveSpeed: 1800
   knockedDownTime: 0

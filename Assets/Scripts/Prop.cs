@@ -189,8 +189,6 @@ public class Prop : MonoBehaviour
                 HandlePropToPlayerContact(collision.gameObject.GetComponentInParent<Player>(), collision);
         }
 
-        if (holder != null && collision.gameObject.layer == WALLS_LAYER)
-            holder.BlockAgainst(collision.GetContact(0).normal);
     }
 
     private void SetPropMass()

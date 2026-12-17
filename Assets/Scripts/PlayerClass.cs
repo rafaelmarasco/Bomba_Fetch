@@ -7,7 +7,7 @@ public class PlayerClass : ScriptableObject
     private int health;
 
     [SerializeField]
-    private float moveSpeed;
+    public float moveSpeed;
 
     [SerializeField]
     private float knockedDownTime;
