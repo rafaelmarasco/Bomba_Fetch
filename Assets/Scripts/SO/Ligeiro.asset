@@ -15,3 +15,8 @@ MonoBehaviour:
   health: 0
   moveSpeed: 1800
   knockedDownTime: 0
+  carrySpeedModifiers:
+  - propSize: 2
+    multiplier: 0.2
+  - propSize: 1
+    multiplier: 0.6

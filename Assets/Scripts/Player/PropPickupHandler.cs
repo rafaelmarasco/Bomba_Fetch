@@ -53,4 +53,12 @@ public class PropPickupHandler : MonoBehaviour
         propInfo.DisableReposition();
         playerEventManager.ItemDroped(propInfo);
     }
+
+    /*private void CheckCarringCapacity()
+    {
+        switch (playerClass.CarryClass)
+        {
+            case 
+        }
+    }*/
 }

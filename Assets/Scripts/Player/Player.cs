@@ -2,9 +2,10 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private PlayerClass playerClass;
+    public PlayerClass PlayerClass => playerClass;
 
     private PlayerMovement playerMovement;
-
+    private PropPickupHandler pickupHandler;
     private PlayerEventManager playerEventManager;
 
     [SerializeField] private Animator animator;
@@ -24,7 +25,7 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float rotationSpeed;
 
-    private float MoveSpeed => playerClass.moveSpeed;
+    private float MoveSpeed => playerClass.MoveSpeed;
 
     private void OnEnable() => playerEventManager.OnStopedMoving += StopMoving;
     private void OnDisable() => playerEventManager.OnStopedMoving -= StopMoving;
@@ -32,6 +33,7 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         playerEventManager = GetComponent<PlayerEventManager>();
+        pickupHandler = GetComponent<PropPickupHandler>();
         playerMovement = GetComponent<PlayerMovement>();
         playerRb = GetComponent<Rigidbody>();
     }
@@ -55,7 +57,14 @@ public class Player : MonoBehaviour
         MoveDir = rawInput;
         Vector3 walkingForce = MoveDir * MoveSpeed;
 
+        if (pickupHandler.HasItem)
+        {
+            float speedModifier = playerClass.GetCarrySpeedModifier(pickupHandler.HeldItem);
+            walkingForce *= speedModifier;
+        }
+
         playerRb.AddForce(walkingForce, ForceMode.Force);
+
     }
     public void RotateOnMove(Vector3 input)
     {
