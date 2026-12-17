@@ -1,6 +1,7 @@
 using UnityEngine;
 public class Player : MonoBehaviour
 {
+    [SerializeField] private ScriptableObject playerClass;
 
     private PlayerMovement playerMovement;
 
@@ -25,23 +26,19 @@ public class Player : MonoBehaviour
     private float blockUntil;
 
     [SerializeField] private float rotationSpeed;
-    [Header ("Movement Variables")]
+
+    [Header("Movement Variables")]
     [SerializeField] private float moveSpeed = 7f;
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float maxForce = 1000f;
     [SerializeField] private float brakeMaxForce = 2500f;
+    private void OnEnable() => playerEventManager.OnStopedMoving += StopMoving;
 
     private void Awake()
     {
         playerEventManager = GetComponent<PlayerEventManager>();
         playerMovement = GetComponent<PlayerMovement>();
-
         playerRb = GetComponent<Rigidbody>();
-    }
-
-    private void OnEnable()
-    {
-        playerEventManager.OnStopedMoving += StopMoving;
     }
     private void FixedUpdate()
     {
@@ -52,10 +49,7 @@ public class Player : MonoBehaviour
             BasicMove();
         }
     }
-    private void Update()
-    {
-        LastMoveDir = MoveDir != Vector3.zero ? MoveDir : LastMoveDir;
-    }
+    private void Update() => LastMoveDir = MoveDir != Vector3.zero ? MoveDir : LastMoveDir;
     private void ReadInput()
     {
         Vector2 playerInput = playerMovement.GetMovementVectorNormalized();
@@ -93,10 +87,7 @@ public class Player : MonoBehaviour
         Quaternion targetRotation = Quaternion.LookRotation(input, Vector3.up);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
     }
-    private void StopMoving(bool stopMoving)
-    {
-        this.stopMoving = stopMoving;
-    }
+    private void StopMoving(bool stopMoving) => this.stopMoving = stopMoving;
 
     public void BlockAgainst(Vector3 normal)
     {
