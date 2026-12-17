@@ -32,10 +32,10 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        playerEventManager = GetComponent<PlayerEventManager>();
-        pickupHandler = GetComponent<PropPickupHandler>();
-        playerMovement = GetComponent<PlayerMovement>();
         playerRb = GetComponent<Rigidbody>();
+        playerMovement = GetComponent<PlayerMovement>();
+        pickupHandler = GetComponent<PropPickupHandler>();
+        playerEventManager = GetComponent<PlayerEventManager>();
     }
     private void FixedUpdate()
     {
