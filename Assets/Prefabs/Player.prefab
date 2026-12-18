@@ -1330,7 +1330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReciveHarm
   jumpTime: 1.25
-  onFireMoveSpeed: 4
+  onFireMoveSpeed: 10
 --- !u!114 &1465998642376773984
 MonoBehaviour:
   m_ObjectHideFlags: 0

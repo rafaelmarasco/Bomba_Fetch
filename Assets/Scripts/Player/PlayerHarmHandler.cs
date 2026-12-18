@@ -20,7 +20,7 @@ public class PlayerHarmHandler : MonoBehaviour
     [SerializeField] private float jumpTime;
     [SerializeField] private float onFireMoveSpeed;
 
-    private float knockedDownTime => player.PlayerClass.KnockedDownTime;
+    private float KnockedDownTime => player.PlayerClass.KnockedDownTime;
 
     public bool CanGetPushed { get; private set; } = true;
 
@@ -47,7 +47,7 @@ public class PlayerHarmHandler : MonoBehaviour
     private void FixedUpdate()
     {
         if (IsOnFire)
-            RunOnFire(dangerPos);
+            RunOnFire();
     }
     private void GetEletrocuted(Vector3 flyDirection, Vector3 propFlyDirection, float flyForce)
     {
@@ -60,7 +60,7 @@ public class PlayerHarmHandler : MonoBehaviour
         }
 
         HipsRb.AddForce(flyDirection * flyForce, ForceMode.Impulse);
-        playerEventManager.KnockedDown(knockedDownTime);
+        playerEventManager.KnockedDown(KnockedDownTime);
     }
     private void GetBurned(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, Vector3 firePos)
     {
@@ -74,7 +74,7 @@ public class PlayerHarmHandler : MonoBehaviour
     }
     private IEnumerator OnFireSequence(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime)
     {
-        float stunTime = knockedDownTime;
+        float stunTime = KnockedDownTime;
         this.initialRunTarget = runTarget;
         Vector3 directionToTarget = runTarget - playerRb.position;
 
@@ -100,7 +100,7 @@ public class PlayerHarmHandler : MonoBehaviour
         isOnFireSequence = false;
         playerEventManager.KnockedDown(stunTime);
     }
-    private void RunOnFire(Vector3 dangerPos)
+    private void RunOnFire()
     {
         Vector3 directionToTarget = initialRunTarget - playerRb.position;
         directionToTarget.y = 0f;
@@ -117,7 +117,8 @@ public class PlayerHarmHandler : MonoBehaviour
         directionToTarget.Normalize();
 
         player.RotateOnMove(directionToTarget);
-        playerRb.MovePosition(playerRb.position + onFireMoveSpeed * Time.fixedDeltaTime * directionToTarget);
+        playerRb.AddForce(directionToTarget * onFireMoveSpeed * 100, ForceMode.Force);
+        //playerRb.MovePosition(playerRb.position + onFireMoveSpeed * Time.fixedDeltaTime * directionToTarget);
     }
     private Vector3 SelectRandonDirection()
     {
@@ -139,7 +140,7 @@ public class PlayerHarmHandler : MonoBehaviour
     }
     public void StartKnockableCooldownTimer()
     {
-        float duration = knockedDownTime;
+        float duration = KnockedDownTime;
         Debug.Log($"Começou timer de {duration} cooldown");
         CanGetPushed = false;
         CancelInvoke(nameof(ResetKnockableColldown));
