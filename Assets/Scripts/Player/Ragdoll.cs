@@ -85,8 +85,6 @@ public class Ragdoll : MonoBehaviour
     }
     private void UntangleBones() // Makes the player collider and bone colliders ignore each other
     {
-        //Collider playerCollider = GetComponentInChildren<Collider>();
-
         foreach (Rigidbody bone in bonesRb)
         {
             if (bone.TryGetComponent<Collider>(out Collider boneCollider))

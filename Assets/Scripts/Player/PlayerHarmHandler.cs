@@ -12,16 +12,17 @@ public class PlayerHarmHandler : MonoBehaviour
     private Rigidbody HipsRb => player.HipsRb;
     private Rigidbody playerRb;
 
-    private bool isOnFireSequence = false;
-    public bool CanGetPushed { get; private set; } = true;
     public bool IsOnFire { get; private set; } = false;
-
+    private bool isOnFireSequence = false;
     private Vector3 initialRunTarget;
     private Vector3 dangerPos;
 
     [SerializeField] private float jumpTime;
     [SerializeField] private float onFireMoveSpeed;
 
+    private float knockedDownTime => player.PlayerClass.KnockedDownTime;
+
+    public bool CanGetPushed { get; private set; } = true;
 
     private void Awake()
     {
@@ -29,7 +30,6 @@ public class PlayerHarmHandler : MonoBehaviour
         propPickupHandler = GetComponent<PropPickupHandler>();
         playerPushHandler = GetComponent<PlayerPushHandler>();
         player = GetComponent<Player>();
-
         ragdoll = GetComponent<Ragdoll>();
         playerRb = GetComponent<Rigidbody>();
     }
@@ -39,12 +39,17 @@ public class PlayerHarmHandler : MonoBehaviour
         playerEventManager.OnEletrocuted += GetEletrocuted;
         playerEventManager.OnBurned += GetBurned;
     }
+    private void OnDisable()
+    {
+        playerEventManager.OnEletrocuted -= GetEletrocuted;
+        playerEventManager.OnBurned -= GetBurned;
+    }
     private void FixedUpdate()
     {
         if (IsOnFire)
             RunOnFire(dangerPos);
     }
-    private void GetEletrocuted(Vector3 flyDirection, Vector3 propFlyDirection, float flyForce, float stunTime)
+    private void GetEletrocuted(Vector3 flyDirection, Vector3 propFlyDirection, float flyForce)
     {
         ragdoll.EnableRagDoll(out Rigidbody heldItem);
 
@@ -55,17 +60,9 @@ public class PlayerHarmHandler : MonoBehaviour
         }
 
         HipsRb.AddForce(flyDirection * flyForce, ForceMode.Impulse);
-        playerEventManager.KnockedDown(stunTime);
+        playerEventManager.KnockedDown(knockedDownTime);
     }
-    public void StartKnockableCooldownTimer(float duration)
-    {
-        Debug.Log($"Começou timer de {duration} cooldown");
-        CanGetPushed = false;
-        CancelInvoke(nameof(ResetKnockableColldown));
-        Invoke(nameof(ResetKnockableColldown), duration);
-    }
-    private void ResetKnockableColldown() => CanGetPushed = true;
-    private void GetBurned(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, Vector3 firePos, float stunTime)
+    private void GetBurned(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, Vector3 firePos)
     {
         dangerPos = firePos;
 
@@ -73,10 +70,11 @@ public class PlayerHarmHandler : MonoBehaviour
             return;
 
         isOnFireSequence = true;
-        StartCoroutine(OnFireSequence(jumpDirection, runTarget, jumpForce, runningTime, stunTime));
+        StartCoroutine(OnFireSequence(jumpDirection, runTarget, jumpForce, runningTime));
     }
-    private IEnumerator OnFireSequence(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, float stunTime)
+    private IEnumerator OnFireSequence(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime)
     {
+        float stunTime = knockedDownTime;
         this.initialRunTarget = runTarget;
         Vector3 directionToTarget = runTarget - playerRb.position;
 
@@ -139,4 +137,13 @@ public class PlayerHarmHandler : MonoBehaviour
 
         return playerRb.position + randonDirection * randonDistance;
     }
+    public void StartKnockableCooldownTimer()
+    {
+        float duration = knockedDownTime;
+        Debug.Log($"Começou timer de {duration} cooldown");
+        CanGetPushed = false;
+        CancelInvoke(nameof(ResetKnockableColldown));
+        Invoke(nameof(ResetKnockableColldown), duration);
+    }
+    private void ResetKnockableColldown() => CanGetPushed = true;
 }

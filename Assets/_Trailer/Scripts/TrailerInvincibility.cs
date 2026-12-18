@@ -60,13 +60,13 @@ public class TrailerInvincibility : MonoBehaviour
     // ------------------------------------------------------------------ //
 
     // Corresponde a: Action<Vector3, Vector3, float, float>
-    private void AbsorbEletrocution(Vector3 flyDir, Vector3 propFlyDir, float force, float stunTime)
+    private void AbsorbEletrocution(Vector3 flyDir, Vector3 propFlyDir, float force)
     {
         // Nada acontece — evento consumido silenciosamente
     }
 
     // Corresponde a: Action<Vector3, Vector3, float, float, Vector3, float>
-    private void AbsorbBurn(Vector3 jumpDir, Vector3 runTarget, float jumpForce, float runTime, Vector3 firePos, float stunTime)
+    private void AbsorbBurn(Vector3 jumpDir, Vector3 runTarget, float jumpForce, float runTime, Vector3 firePos)
     {
         // Nada acontece — evento consumido silenciosamente
     }

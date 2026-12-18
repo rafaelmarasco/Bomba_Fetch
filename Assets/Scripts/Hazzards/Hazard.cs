@@ -81,8 +81,8 @@ public class Hazard : MonoBehaviour
         if (playerEventManager == null)
             return;
 
-        playerHarmHandler.StartKnockableCooldownTimer(cooldown);
-        playerEventManager.Eletrocute(flyDirection, propFlyDirection, flyForce, stunTime);
+        playerHarmHandler.StartKnockableCooldownTimer();
+        playerEventManager.Eletrocute(flyDirection, propFlyDirection, flyForce);
     }
 
     private void SetOnFire(Collider other)
@@ -100,7 +100,7 @@ public class Hazard : MonoBehaviour
         if (playerEventManager == null)
             return;
 
-        playerEventManager.SetOnFire(jumpDirection, onFireRunDirection.position, jumpForce * 10, onFireTime, transform.position, stunTime);
+        playerEventManager.SetOnFire(jumpDirection, onFireRunDirection.position, jumpForce * 10, onFireTime, transform.position);
     }
 
     private void OnDrawGizmosSelected()

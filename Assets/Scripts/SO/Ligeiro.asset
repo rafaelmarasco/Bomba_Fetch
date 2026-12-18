@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
   health: 0
   moveSpeed: 1800
-  knockedDownTime: 0
+  knockedDownTime: 2
   carrySpeedModifiers:
   - propSize: 2
     multiplier: 0.2

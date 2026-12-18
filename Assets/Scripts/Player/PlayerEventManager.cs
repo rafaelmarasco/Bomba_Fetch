@@ -18,13 +18,13 @@ public class PlayerEventManager : MonoBehaviour
     public event Action OnPropPush;
     public void PropPush() => OnPropPush?.Invoke();
 
-    public event Action<Vector3, Vector3, float, float> OnEletrocuted;
-    public void Eletrocute(Vector3 flyDirection, Vector3 propFlyDirection, float flyForce, float stunTime) 
-        => OnEletrocuted?.Invoke(flyDirection, propFlyDirection, flyForce, stunTime);
+    public event Action<Vector3, Vector3, float> OnEletrocuted;
+    public void Eletrocute(Vector3 flyDirection, Vector3 propFlyDirection, float flyForce) 
+        => OnEletrocuted?.Invoke(flyDirection, propFlyDirection, flyForce);
 
-    public event Action<Vector3, Vector3, float, float, Vector3, float> OnBurned;
-    public void SetOnFire(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, Vector3 firePos, float stunTime) 
-        => OnBurned?.Invoke(jumpDirection, runTarget, jumpForce, runningTime, firePos, stunTime);
+    public event Action<Vector3, Vector3, float, float, Vector3> OnBurned;
+    public void SetOnFire(Vector3 jumpDirection, Vector3 runTarget, float jumpForce, float runningTime, Vector3 firePos) 
+        => OnBurned?.Invoke(jumpDirection, runTarget, jumpForce, runningTime, firePos);
 
     public event Action<float> OnKnockDown;
     public void KnockedDown(float stunTime) => OnKnockDown?.Invoke(stunTime);
