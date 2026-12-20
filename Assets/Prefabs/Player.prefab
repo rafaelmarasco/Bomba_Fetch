@@ -1266,7 +1266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e5d0c591d2fd874d8604b2a5b52e97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerClass: {fileID: 0}
+  playerClass: {fileID: 11400000, guid: 15179efd900162c40af7470346b24823, type: 2}
   animator: {fileID: 2258011675586492718}
   hipsRb: {fileID: 7304537807111367421}
   rotationSpeed: 800

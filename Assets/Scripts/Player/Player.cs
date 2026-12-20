@@ -1,7 +1,7 @@
 using UnityEngine;
 public class Player : MonoBehaviour
 {
-    [SerializeField] private PlayerClass playerClass;
+    [SerializeField] private PlayerClass playerClass; // tirar o campo serializado quando colocar a seleção no menu inicial!!
     public PlayerClass PlayerClass => playerClass;
 
     private PlayerMovement playerMovement;
@@ -20,12 +20,12 @@ public class Player : MonoBehaviour
     public Vector3 LastMoveDir { get; private set; } = Vector3.forward;
 
     public bool IsMoving => playerRb.linearVelocity.sqrMagnitude > 0.1;
-    //public bool IsMoving => playerRb.linearVelocity != Vector3.zero;
 
     private bool stopMoving;
 
     [SerializeField] private float rotationSpeed;
 
+    public int CurrentHealth { get; private set; }
     private float MoveSpeed => playerClass.MoveSpeed;
 
     private void OnEnable() => playerEventManager.OnStopedMoving += StopMoving;
@@ -37,6 +37,8 @@ public class Player : MonoBehaviour
         playerMovement = GetComponent<PlayerMovement>();
         pickupHandler = GetComponent<PropPickupHandler>();
         playerEventManager = GetComponent<PlayerEventManager>();
+
+        SetHealth();
     }
     private void FixedUpdate()
     {
@@ -76,4 +78,7 @@ public class Player : MonoBehaviour
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
     }
     private void StopMoving(bool stopMoving) => this.stopMoving = stopMoving;
+
+    private void SetHealth() => CurrentHealth = playerClass.MaxHealth;
+
 }

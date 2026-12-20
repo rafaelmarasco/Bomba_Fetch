@@ -12,8 +12,8 @@ public class PlayerClass : ScriptableObject
     }
 
     [SerializeField]
-    private int health;
-    public int Health => health;
+    private int maxHealth;
+    public int MaxHealth => maxHealth;
 
     [SerializeField]
     private float moveSpeed;
@@ -40,5 +40,6 @@ public class PlayerClass : ScriptableObject
 
         return 1;
     }
+
 
 }
