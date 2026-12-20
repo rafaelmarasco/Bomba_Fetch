@@ -101,6 +101,9 @@ public class Player : MonoBehaviour
         Debug.Log($"Voce recebeu {d} de dano");
         invulnerable = true;
         invulnerableTime = Time.time + playerClass.IFrame;
+
+        if (CurrentHealth <= 0)
+            Debug.Log("vida zerada");
     }
 
 }
