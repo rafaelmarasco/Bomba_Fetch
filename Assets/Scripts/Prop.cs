@@ -78,11 +78,11 @@ public class Prop : MonoBehaviour
                 break;
             case Size.medium:
                 DestroyJoints();
-                RepositionMediumProp();
+                RepositionProp();
                 break;
             case Size.large:
                 DestroyJoints();
-                RepositionLargeProp();
+                RepositionProp();
                 break;
         }
 
@@ -102,7 +102,7 @@ public class Prop : MonoBehaviour
         transform.SetLocalPositionAndRotation(Vector3.zero + repositionOffset, Quaternion.identity * Quaternion.Euler(rotationOffset));
 
     }
-    private void RepositionMediumProp()
+    /*private void RepositionMediumProp()
     {
         Transform holdPoint;
         holdPoint = PlayerInteracting.holdPointMedium;
@@ -119,8 +119,8 @@ public class Prop : MonoBehaviour
         joint = gameObject.AddComponent<FixedJoint>();
         joint.connectedBody = holdPointRb;
         joint.enableCollision = true;
-    }
-    private void RepositionLargeProp()
+    }*/
+    private void RepositionProp()
     {
         Rigidbody playerRb = PlayerInteracting.GetComponent<Rigidbody>();
 

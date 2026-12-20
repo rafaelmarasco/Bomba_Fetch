@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
     public Vector3 MoveDir { get; private set; }
     public Vector3 LastMoveDir { get; private set; } = Vector3.forward;
 
-    public bool IsMoving => playerRb.linearVelocity.sqrMagnitude > 1.5;
+    public bool IsMoving => playerRb.linearVelocity.sqrMagnitude > 0.1;
     //public bool IsMoving => playerRb.linearVelocity != Vector3.zero;
 
     private bool stopMoving;
