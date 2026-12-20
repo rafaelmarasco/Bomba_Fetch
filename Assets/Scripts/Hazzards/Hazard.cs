@@ -22,6 +22,7 @@ public class Hazard : MonoBehaviour
 
     [Header("Hazzard Field")]
     [SerializeField] private float stunTime;
+    [SerializeField] private int damage;
 
     public bool isOn;
     private Vector3 JumpDirection => (onFireRunDirection.position - transform.position).normalized + Vector3.up;
@@ -43,7 +44,7 @@ public class Hazard : MonoBehaviour
         eventManager.Eletrocute(flyDirection, propFlyDirection, flyForce);
     }
 
-    private void TrySetOnFire(GameObject target, PlayerHarmHandler harmHandler, PlayerEventManager eventManager)
+    private void TrySetOnFire(GameObject target, PlayerEventManager eventManager)
     {
         if (!target.GetComponent<PlayerAnimator>()) return;
 
@@ -58,14 +59,16 @@ public class Hazard : MonoBehaviour
         if (playerHarmHandler == null) return;
 
         PlayerEventManager playerEventManager = other.GetComponentInParent<PlayerEventManager>();
-        if (playerHarmHandler == null) return;
+        if (playerEventManager == null) return;
+
+        Player target = other.GetComponentInParent<Player>();
 
         switch (hazzardType)
         {
             case HazardType.fire:
                 if (playerHarmHandler.IsOnFire)
                     break;
-                TrySetOnFire(other.gameObject, playerHarmHandler, playerEventManager);
+                TrySetOnFire(other.gameObject, playerEventManager);
                 break;
 
             case HazardType.eletricity:
@@ -76,7 +79,11 @@ public class Hazard : MonoBehaviour
                 Debug.LogWarning("Hazzard Type not defined");
                 break;
         }
+
+        DealDamage(target);
     }
+
+    private void DealDamage(Player target) => target.TakeDamage(damage);
 
     private void OnDrawGizmosSelected()
     {

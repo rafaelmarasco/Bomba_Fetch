@@ -20,6 +20,10 @@ public class PlayerClass : ScriptableObject
     public float MoveSpeed => moveSpeed;
 
     [SerializeField]
+    private float iFrame;
+    public float IFrame => iFrame;
+
+    [SerializeField]
     private float knockedDownTime;
     public float KnockedDownTime => knockedDownTime;
 

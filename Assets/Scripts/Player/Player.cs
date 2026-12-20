@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 public class Player : MonoBehaviour
 {
@@ -20,6 +21,9 @@ public class Player : MonoBehaviour
     public Vector3 LastMoveDir { get; private set; } = Vector3.forward;
 
     public bool IsMoving => playerRb.linearVelocity.sqrMagnitude > 0.1;
+
+    private bool invulnerable = false;
+    private float invulnerableTime;
 
     private bool stopMoving;
 
@@ -49,7 +53,15 @@ public class Player : MonoBehaviour
             BasicMove();
         }
     }
-    private void Update() => LastMoveDir = MoveDir != Vector3.zero ? MoveDir : LastMoveDir;
+    private void Update()
+    {
+        if (invulnerable)
+        {
+            if (Time.time >= invulnerableTime)
+                invulnerable = false;
+        }
+        LastMoveDir = MoveDir != Vector3.zero ? MoveDir : LastMoveDir;
+    }
     private void ReadInput()
     {
         Vector2 playerInput = playerMovement.GetMovementVectorNormalized();
@@ -80,5 +92,15 @@ public class Player : MonoBehaviour
     private void StopMoving(bool stopMoving) => this.stopMoving = stopMoving;
 
     private void SetHealth() => CurrentHealth = playerClass.MaxHealth;
+
+    public void TakeDamage(int d)
+    {
+        if (invulnerable) return;
+
+        CurrentHealth -= d;
+        Debug.Log($"Voce recebeu {d} de dano");
+        invulnerable = true;
+        invulnerableTime = Time.time + playerClass.IFrame;
+    }
 
 }

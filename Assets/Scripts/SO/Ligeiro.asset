@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a853ab620510d9e498f3b1d7df4f37ae, type: 3}
   m_Name: Ligeiro
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
-  health: 0
+  maxHealth: 2
   moveSpeed: 1800
+  iFrame: 1.5
   knockedDownTime: 2
   carrySpeedModifiers:
   - propSize: 2
